@@ -7,7 +7,7 @@ import {
   type Holding,
   type VerticalId,
 } from '../data/portfolio';
-import { ArchitecturalPlate } from '../components/ArchitecturalPlate';
+import { EditorialPlate } from '../components/EditorialPlate';
 
 interface PortfolioPageProps {
   activeVertical: VerticalId | 'All';
@@ -35,157 +35,168 @@ export function PortfolioPage({
       : HOLDINGS.filter((item) => item.vertical === vertical).length;
 
   return (
-    <section className="page-section">
-      <div className="container">
-        <div className="section-header" style={{ marginBottom: 32 }}>
-          <div>
-            <span className="micro">Portfolio Ledger</span>
-            <h1 className="section-title">Selected Holdings</h1>
-            <p className="section-subtitle">
-              Filter across our seven core verticals and switch between the editorial
-              gallery and the private index ledger. Select any holding to inspect its
-              dossier.
-            </p>
-          </div>
+    <div className="page-offset">
+      <section className="portfolio-header">
+        <div className="container">
+          <div className="portfolio-header-row">
+            <div>
+              <h1 className="section-heading">Selected portfolio</h1>
+              <p className="body-copy" style={{ marginTop: 12 }}>
+                Filter across our seven investment disciplines and inspect any holding
+                dossier in editorial grid or private ledger view.
+              </p>
+            </div>
 
-          <div className="view-switcher" role="group" aria-label="Portfolio layout">
-            <button
-              type="button"
-              className="view-btn"
-              aria-pressed={viewMode === 'grid'}
-              onClick={() => setViewMode('grid')}
-            >
-              <LayoutGrid size={14} aria-hidden="true" />
-              <span>Editorial Grid</span>
-            </button>
-            <button
-              type="button"
-              className="view-btn"
-              aria-pressed={viewMode === 'ledger'}
-              onClick={() => setViewMode('ledger')}
-            >
-              <List size={14} aria-hidden="true" />
-              <span>Index Ledger</span>
-            </button>
+            <fieldset className="segmented-control">
+              <legend>Portfolio layout</legend>
+              <label className="segmented-option">
+                <input
+                  type="radio"
+                  name="portfolio-view"
+                  value="grid"
+                  checked={viewMode === 'grid'}
+                  onChange={() => setViewMode('grid')}
+                />
+                <LayoutGrid size={15} aria-hidden="true" />
+                <span>Editorial grid</span>
+              </label>
+              <label className="segmented-option">
+                <input
+                  type="radio"
+                  name="portfolio-view"
+                  value="ledger"
+                  checked={viewMode === 'ledger'}
+                  onChange={() => setViewMode('ledger')}
+                />
+                <List size={15} aria-hidden="true" />
+                <span>Index ledger</span>
+              </label>
+            </fieldset>
           </div>
         </div>
+      </section>
 
-        <div className="portfolio-toolbar">
-          <div className="filter-strip" role="group" aria-label="Filter by vertical">
+      <section className="page-section" style={{ paddingTop: 24 }}>
+        <div className="container">
+          <div className="filter-tablist" role="tablist" aria-label="Filter by vertical">
             <button
               type="button"
-              className="filter-pill"
-              aria-pressed={activeVertical === 'All'}
+              role="tab"
+              aria-selected={activeVertical === 'All'}
+              className="filter-tab"
               onClick={() => onChangeVertical('All')}
             >
               <span>All</span>
-              <span className="filter-count">{countFor('All')}</span>
+              <span className="meta-small">{countFor('All')}</span>
             </button>
 
             {VERTICALS.map((vertical) => (
               <button
                 key={vertical.id}
                 type="button"
-                className="filter-pill"
-                aria-pressed={activeVertical === vertical.id}
+                role="tab"
+                aria-selected={activeVertical === vertical.id}
+                className="filter-tab"
                 onClick={() => onChangeVertical(vertical.id)}
               >
                 <span>{vertical.id}</span>
-                <span className="filter-count">{countFor(vertical.id)}</span>
+                <span className="meta-small">{countFor(vertical.id)}</span>
               </button>
             ))}
           </div>
-        </div>
 
-        {viewMode === 'grid' ? (
-          <div className="portfolio-grid">
-            {visibleHoldings.map((holding) => (
-              <article
-                key={holding.id}
-                className={`holding-card${
-                  selectedHoldingId === holding.id ? ' is-selected' : ''
-                }`}
-              >
-                <div className="plate-stage">
-                  <ArchitecturalPlate variant={holding.plate} />
-                </div>
-                <div className="holding-card-body">
-                  <div className="holding-meta-line">
-                    <span className="micro">{holding.vertical}</span>
-                    <span className="holding-tag">{holding.structure}</span>
+          {viewMode === 'grid' ? (
+            <div className="portfolio-gallery">
+              {visibleHoldings.map((holding) => (
+                <article
+                  key={holding.id}
+                  className={`gallery-entry${
+                    selectedHoldingId === holding.id ? ' is-selected' : ''
+                  }`}
+                  onClick={() => onSelectHolding(holding)}
+                >
+                  <div className="gallery-plate">
+                    <EditorialPlate variant={holding.plate} tone="stone" />
                   </div>
-                  <h2 className="holding-title">{holding.name}</h2>
-                  <p className="holding-summary">{holding.summary}</p>
-                  <div className="holding-card-foot">
-                    <span className="holding-region">{holding.region}</span>
+                  <h2 className="section-heading">{holding.name}</h2>
+                  <div className="gallery-meta-row">
+                    <span className="meta-accent">{holding.vertical}</span>
+                    <span className="meta-small">{holding.structure}</span>
+                  </div>
+                  <p className="body-copy">{holding.summary}</p>
+                  <div className="gallery-meta-row">
+                    <span className="meta-small">{holding.region}</span>
                     <button
                       type="button"
-                      className="btn-link"
-                      onClick={() => onSelectHolding(holding)}
+                      className="inline-action"
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        onSelectHolding(holding);
+                      }}
                     >
                       <span>Open dossier</span>
-                      <ArrowRight size={12} aria-hidden="true" />
+                      <ArrowRight size={14} aria-hidden="true" />
                     </button>
                   </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        ) : (
-          <div className="ledger-container">
-            <table className="ledger-table">
-              <thead>
-                <tr>
-                  <th scope="col">Holding</th>
-                  <th scope="col">Vertical</th>
-                  <th scope="col">Structure</th>
-                  <th scope="col">Region</th>
-                  <th scope="col">Horizon</th>
-                  <th scope="col" className="ledger-end">
-                    Dossier
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {visibleHoldings.map((holding) => (
-                  <tr
-                    key={holding.id}
-                    className={selectedHoldingId === holding.id ? 'is-selected' : ''}
-                    onClick={() => onSelectHolding(holding)}
-                  >
-                    <td className="ledger-holding-name">{holding.name}</td>
-                    <td>
-                      <span className="ledger-vertical-tag">{holding.vertical}</span>
-                    </td>
-                    <td>{holding.structure}</td>
-                    <td>{holding.region}</td>
-                    <td>{holding.horizon}</td>
-                    <td className="ledger-end">
-                      <button
-                        type="button"
-                        className="ledger-btn"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          onSelectHolding(holding);
-                        }}
-                      >
-                        Inspect
-                      </button>
-                    </td>
+                </article>
+              ))}
+            </div>
+          ) : (
+            <div className="ledger-table-wrap">
+              <table className="ledger-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Holding</th>
+                    <th scope="col">Vertical</th>
+                    <th scope="col">Structure</th>
+                    <th scope="col">Region</th>
+                    <th scope="col">Horizon</th>
+                    <th scope="col" className="ledger-end">
+                      Dossier
+                    </th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
+                </thead>
+                <tbody>
+                  {visibleHoldings.map((holding) => (
+                    <tr
+                      key={holding.id}
+                      className={selectedHoldingId === holding.id ? 'is-selected' : ''}
+                      onClick={() => onSelectHolding(holding)}
+                    >
+                      <td className="ledger-name">{holding.name}</td>
+                      <td>
+                        <span className="meta-accent">{holding.vertical}</span>
+                      </td>
+                      <td>{holding.structure}</td>
+                      <td>{holding.region}</td>
+                      <td>{holding.horizon}</td>
+                      <td className="ledger-end">
+                        <button
+                          type="button"
+                          className="inline-action"
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            onSelectHolding(holding);
+                          }}
+                        >
+                          <span>Inspect</span>
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
 
-        <div className="sample-caption">
-          <span>{SAMPLE_PORTFOLIO_NOTE}</span>
-          <span>
-            Showing {visibleHoldings.length} of {HOLDINGS.length} illustrative holdings
-          </span>
+          <div className="sample-footnote">
+            <span className="meta-small">{SAMPLE_PORTFOLIO_NOTE}</span>
+            <span className="meta-small">
+              Showing {visibleHoldings.length} of {HOLDINGS.length} holdings
+            </span>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 }

@@ -7,13 +7,23 @@ export type VerticalId =
   | 'Collectibles'
   | 'Sports';
 
+export type PlateVariant =
+  | 'arch'
+  | 'lens'
+  | 'grid'
+  | 'columns'
+  | 'orbit'
+  | 'dial'
+  | 'pitch';
+
 export interface VerticalMeta {
   id: VerticalId;
-  index: string;
-  pillarGroup: 'Institutional Capital' | 'Cultural & Experiential';
+  pillarGroup: 'Institutional capital' | 'Cultural and experiential';
+  headline: string;
   shortDesc: string;
   mandateThesis: string;
   typicalStructures: string;
+  plate: PlateVariant;
 }
 
 export interface Holding {
@@ -28,92 +38,99 @@ export interface Holding {
   summary: string;
   thesis: string;
   highlights: string[];
-  plate: 'arch' | 'lens' | 'grid' | 'columns' | 'orbit' | 'dial' | 'pitch';
+  plate: PlateVariant;
 }
 
 export const VERTICALS: VerticalMeta[] = [
   {
     id: 'Media',
-    index: '01',
-    pillarGroup: 'Cultural & Experiential',
-    shortDesc: 'Independent studios, prestige IP, and enduring storytelling platforms.',
+    pillarGroup: 'Cultural and experiential',
+    headline: 'Independent studios and retained intellectual property',
+    shortDesc: 'Film, documentary, publishing, and creator-led rights libraries.',
     mandateThesis:
-      'Backing creator-led film, television, publishing, and rights catalogs where durable audience affinity creates long-tail library value.',
-    typicalStructures: 'Lead Equity · Project Co-Financing · Rights Ownership',
+      'Backing creator-led film, television, publishing, and rights catalogs where durable audience affinity builds long-tail library value.',
+    typicalStructures: 'Lead equity, project co-financing, and rights ownership',
+    plate: 'lens',
   },
   {
     id: 'Tech',
-    index: '02',
-    pillarGroup: 'Institutional Capital',
-    shortDesc: 'Applied intelligence, vertical software, and resilient infrastructure.',
+    pillarGroup: 'Institutional capital',
+    headline: 'Applied intelligence and reliable software infrastructure',
+    shortDesc: 'Vertical enterprise software and operational orchestration.',
     mandateThesis:
-      'Partnering with technical founders building software of record and high-reliability infrastructure across enterprise and consumer categories.',
-    typicalStructures: 'Direct Growth Equity · Series A–C Co-Lead',
+      'Partnering with technical founders building systems of record and high-reliability infrastructure across enterprise and industrial workflows.',
+    typicalStructures: 'Direct growth equity and Series A to C co-leads',
+    plate: 'grid',
   },
   {
     id: 'Hospitality',
-    index: '03',
-    pillarGroup: 'Cultural & Experiential',
-    shortDesc: 'Boutique hotels, private clubs, and iconic dining institutions.',
+    pillarGroup: 'Cultural and experiential',
+    headline: 'Landmark properties anchored by freehold ownership',
+    shortDesc: 'Boutique hotels, private clubs, and enduring dining rooms.',
     mandateThesis:
-      'Combining irreplaceable real estate with disciplined operational craft to build places that anchor neighborhoods and command multi-decade loyalty.',
-    typicalStructures: 'Control Equity · Real Estate Joint Ventures',
+      'Combining irreplaceable real estate with disciplined operational craft to build places that anchor neighborhoods and hold multi-decade loyalty.',
+    typicalStructures: 'Control equity and real estate joint ventures',
+    plate: 'arch',
   },
   {
     id: 'Private Equity',
-    index: '04',
-    pillarGroup: 'Institutional Capital',
-    shortDesc: 'Control buyouts and co-investments in cash-flowing businesses.',
+    pillarGroup: 'Institutional capital',
+    headline: 'Cash-flowing operating companies built to last',
+    shortDesc: 'Control buyouts and direct sponsor co-investments.',
     mandateThesis:
-      'Acquiring and scaling founder-owned operating platforms with defensible unit economics, disciplined leverage, and patient capital stewardship.',
-    typicalStructures: 'Direct Buyouts · Sponsor Co-Investments',
+      'Acquiring and scaling founder-owned operating platforms with defensible unit economics, conservative leverage, and patient board stewardship.',
+    typicalStructures: 'Direct buyouts and sponsor co-investments',
+    plate: 'columns',
   },
   {
     id: 'Venture Capital',
-    index: '05',
-    pillarGroup: 'Institutional Capital',
-    shortDesc: 'Concentrated early-stage managers and direct founder partnerships.',
+    pillarGroup: 'Institutional capital',
+    headline: 'Concentrated early-stage managers and direct follow-ons',
+    shortDesc: 'Specialist seed funds paired with direct founder partnerships.',
     mandateThesis:
       'Asymmetric early-stage exposure through flagship specialist fund commitments paired with high-conviction direct follow-on allocations.',
-    typicalStructures: 'Anchor LP Commitments · Seed & Direct Follow-Ons',
+    typicalStructures: 'Anchor LP commitments and direct follow-ons',
+    plate: 'orbit',
   },
   {
     id: 'Collectibles',
-    index: '06',
-    pillarGroup: 'Cultural & Experiential',
-    shortDesc: 'Museum-grade horology, fine art, and rare provenance archives.',
+    pillarGroup: 'Cultural and experiential',
+    headline: 'Museum-grade horology, fine art, and rare archives',
+    shortDesc: 'Curated physical holdings selected for provenance and permanence.',
     mandateThesis:
-      'Curating scarce physical assets of historical and artistic significance — acquired for permanence, scholarship, and uncorrelated store of value.',
-    typicalStructures: 'Direct Collection · Curatorial Partnerships',
+      'Curating scarce physical assets of historical and artistic significance, acquired for permanence, scholarship, and uncorrelated store of value.',
+    typicalStructures: 'Direct collection and curatorial partnerships',
+    plate: 'dial',
   },
   {
     id: 'Sports',
-    index: '07',
-    pillarGroup: 'Cultural & Experiential',
-    shortDesc: 'Global clubs, emerging leagues, and next-generation rights.',
+    pillarGroup: 'Cultural and experiential',
+    headline: 'Global clubs, venues, and live media ecosystems',
+    shortDesc: 'Minority club stakes, hospitality venues, and league rights.',
     mandateThesis:
       'Long-term ownership in live sporting franchises, venue ecosystems, and media rights that sit at the center of global civic culture.',
-    typicalStructures: 'Minority Stakes · Ownership Syndicates',
+    typicalStructures: 'Minority stakes and ownership syndicates',
+    plate: 'pitch',
   },
 ];
 
 export const SAMPLE_PORTFOLIO_NOTE =
-  'Illustrative sample holdings shown across all seven verticals — ready to be replaced with your investment roster.';
+  'Illustrative sample holdings shown across all seven verticals, ready to be replaced with your investment roster.';
 
 export const HOLDINGS: Holding[] = [
   {
     id: 'aurelia-hospitality',
     name: 'Aurelia Hospitality Group',
     vertical: 'Hospitality',
-    structure: 'Control Equity',
-    region: 'New York & Lake Como',
-    status: 'Active · Core Holding',
-    horizon: 'Permanent Hold',
+    structure: 'Control equity',
+    region: 'New York and Lake Como',
+    status: 'Core holding',
+    horizon: 'Permanent hold',
     featured: true,
     summary:
-      'Boutique members residences and seasonal Mediterranean properties anchored by long-term real estate ownership.',
+      'Boutique members residences and seasonal Mediterranean properties anchored by freehold real estate ownership.',
     thesis:
-      'Aurelia acquires and restores architecturally significant urban clubs and coastal retreats where freehold real estate underpins resilient hospitality cash flows and enduring cultural cachet.',
+      'Aurelia acquires and restores architecturally significant urban clubs and coastal retreats where freehold real estate underpins resilient hospitality cash flows and lasting cultural cachet.',
     highlights: [
       'Freehold ownership across flagship urban and lakeside assets',
       'Private membership roster with high multi-year retention',
@@ -125,15 +142,15 @@ export const HOLDINGS: Holding[] = [
     id: 'meridian-pictures',
     name: 'Meridian Pictures',
     vertical: 'Media',
-    structure: 'Lead Investor',
-    region: 'Los Angeles & London',
-    status: 'Active · Board Seat',
-    horizon: 'Long-Term Strategic',
+    structure: 'Lead investor',
+    region: 'Los Angeles and London',
+    status: 'Board seat',
+    horizon: 'Long-term strategic',
     featured: true,
     summary:
-      'Independent film, documentary, and prestige television studio backing auteur-led intellectual property.',
+      'Independent film, documentary, and prestige television studio backing creator-owned intellectual property.',
     thesis:
-      'Meridian partners with acclaimed directors and showrunners under disciplined production budgets, retaining global library and licensing rights that compound across streaming and theatrical windows.',
+      'Meridian partners with acclaimed directors and showrunners under disciplined production budgets, retaining global library and licensing rights that compound across theatrical and streaming windows.',
     highlights: [
       'Multi-title prestige slate across cinema and limited series',
       'Retained catalog ownership with international distribution partners',
@@ -145,19 +162,19 @@ export const HOLDINGS: Holding[] = [
     id: 'kestrel-systems',
     name: 'Kestrel Systems',
     vertical: 'Tech',
-    structure: 'Series B Co-Lead',
+    structure: 'Series B co-lead',
     region: 'San Francisco',
-    status: 'Active · Growth Stage',
-    horizon: 'Multi-Cycle Growth',
+    status: 'Growth stage',
+    horizon: 'Multi-cycle growth',
     featured: true,
     summary:
       'Applied intelligence and operational orchestration software embedded inside mission-critical industrial workflows.',
     thesis:
-      'Kestrel delivers deterministic decision and automation infrastructure for complex logistics, energy, and regulated enterprise operations where reliability and auditability drive high switching costs.',
+      'Kestrel delivers deterministic decision and automation infrastructure for complex logistics, energy, and regulated enterprise operations where reliability and auditability drive deep switching costs.',
     highlights: [
-      'Deeply embedded across Fortune 500 operational stacks',
+      'Deployed across Fortune 500 operational stacks',
       'High net dollar retention with disciplined enterprise margins',
-      'Direct board-level partnership alongside technical founders',
+      'Direct board partnership alongside technical founders',
     ],
     plate: 'grid',
   },
@@ -165,18 +182,18 @@ export const HOLDINGS: Holding[] = [
     id: 'alder-ridge',
     name: 'Alder & Ridge Partners',
     vertical: 'Private Equity',
-    structure: 'Direct Co-Investment',
+    structure: 'Direct co-investment',
     region: 'New York',
-    status: 'Active · Operating Platform',
-    horizon: '7–10+ Years',
+    status: 'Operating platform',
+    horizon: '7 to 10+ years',
     summary:
       'Lower middle-market buyout platform focused on founder-owned specialty manufacturing and technical services.',
     thesis:
-      'Partners directly with second-generation and founder-led industrial companies featuring recurring aftermarket demand, high free-cash-flow conversion, and organic commercial modernization.',
+      'Partners directly with second-generation and founder-led industrial companies featuring recurring aftermarket demand, high free-cash-flow conversion, and measured commercial modernization.',
     highlights: [
       'Conservative capital structure designed for full-cycle resilience',
       'Add-on acquisition cadence in fragmented regional niches',
-      'Aligned executive equity participation across portfolio companies',
+      'Aligned executive equity participation across operating subsidiaries',
     ],
     plate: 'columns',
   },
@@ -184,16 +201,16 @@ export const HOLDINGS: Holding[] = [
     id: 'northstar-frontier',
     name: 'Northstar Frontier',
     vertical: 'Venture Capital',
-    structure: 'Anchor LP & Directs',
-    region: 'San Francisco & New York',
-    status: 'Active · Multi-Vintage',
-    horizon: '10+ Years',
+    structure: 'Anchor LP and directs',
+    region: 'San Francisco and New York',
+    status: 'Multi-vintage',
+    horizon: '10+ years',
     summary:
       'Concentrated early-stage venture partnerships across AI infrastructure, longevity science, and financial primitives.',
     thesis:
-      'Combines anchor LP positions in disciplined, sub-$250M specialist seed managers with direct VB Inc. co-investment rights in breakout Series A and B portfolio leaders.',
+      'Combines anchor LP positions in disciplined sub-$250M specialist seed managers with direct VB Inc. co-investment rights in breakout Series A and B portfolio leaders.',
     highlights: [
-      'Access to curated founder networks across key technical hubs',
+      'Access to curated founder networks across major technical hubs',
       'Direct pro-rata and co-investment allocation sleeve',
       'Consistent vintage pacing across market cycles',
     ],
@@ -203,9 +220,9 @@ export const HOLDINGS: Holding[] = [
     id: 'vb-archive',
     name: 'The VB Archive',
     vertical: 'Collectibles',
-    structure: 'Direct Collection',
-    region: 'Geneva & New York',
-    status: 'Permanent Collection',
+    structure: 'Direct collection',
+    region: 'Geneva and New York',
+    status: 'Permanent collection',
     horizon: 'Generational',
     summary:
       'Curated private holdings spanning independent haute horlogerie, post-war art, and rare provenance editions.',
@@ -222,10 +239,10 @@ export const HOLDINGS: Holding[] = [
     id: 'valence-athletics',
     name: 'Valence Athletics',
     vertical: 'Sports',
-    structure: 'Minority Ownership',
-    region: 'Europe & North America',
-    status: 'Active · Strategic Stake',
-    horizon: 'Permanent Hold',
+    structure: 'Minority ownership',
+    region: 'Europe and North America',
+    status: 'Strategic stake',
+    horizon: 'Permanent hold',
     summary:
       'Strategic stakes across European football, motorsport hospitality, and emerging global league media rights.',
     thesis:
@@ -241,12 +258,12 @@ export const HOLDINGS: Holding[] = [
     id: 'casa-solenne',
     name: 'Casa Solenne',
     vertical: 'Hospitality',
-    structure: 'Joint Venture',
-    region: 'Milan & Aspen',
-    status: 'Active · Development',
-    horizon: 'Long-Term Hold',
+    structure: 'Joint venture',
+    region: 'Milan and Aspen',
+    status: 'Development',
+    horizon: 'Long-term hold',
     summary:
-      'Design-forward alpine and urban dining sanctuaries blending heritage Italian gastronomy with private salon culture.',
+      'Design-forward alpine and urban dining sanctuaries pairing Italian gastronomy with private salon culture.',
     thesis:
       'Develops intimate, high-margin dining rooms and seasonal alpine venues anchored by culinary leadership and bespoke architectural interiors.',
     highlights: [
@@ -257,13 +274,13 @@ export const HOLDINGS: Holding[] = [
     plate: 'arch',
   },
   {
-    id: 'veridian-capital-group',
+    id: 'veridian-industrial',
     name: 'Veridian Industrial Holdings',
     vertical: 'Private Equity',
-    structure: 'Control Buyout',
-    region: 'Chicago & Zurich',
-    status: 'Active · Core Holding',
-    horizon: 'Permanent Hold',
+    structure: 'Control buyout',
+    region: 'Chicago and Zurich',
+    status: 'Core holding',
+    horizon: 'Permanent hold',
     summary:
       'Precision instrumentation and automated testing systems serving aerospace and medical device manufacturers.',
     thesis:

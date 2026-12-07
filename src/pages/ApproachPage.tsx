@@ -8,53 +8,41 @@ interface ApproachPageProps {
 
 export function ApproachPage({ onSelectVertical, onNavigate }: ApproachPageProps) {
   return (
-    <>
-      <section className="approach-hero">
+    <div className="page-offset">
+      <section className="page-section">
         <div className="container">
-          <span className="micro">Investment Mandate</span>
-          <h1 className="hero-headline" style={{ maxWidth: '18ch', marginTop: 14 }}>
-            Disciplined capital, held with patience and taste.
+          <h1 className="section-heading" style={{ fontSize: 'var(--text-hero)', maxWidth: '15ch' }}>
+            Disciplined capital held with patience.
           </h1>
-          <p className="hero-subcopy" style={{ marginBottom: 0 }}>
-            Our mandate bridges two complementary worlds: compounding cash-flowing
-            enterprises and frontier technology alongside scarce cultural, hospitality,
-            and sporting assets that deepen in relevance with every generation.
+          <p className="body-copy" style={{ marginTop: 24 }}>
+            Our mandate bridges two complementary portfolios: compounding operating
+            businesses and technology alongside scarce cultural, hospitality, and
+            sporting assets that deepen in value across generations.
           </p>
         </div>
       </section>
 
-      <section className="page-section-tight">
+      <section className="page-section-stone">
         <div className="container">
           <div className="approach-tracks">
-            <div className="track-card">
-              <span className="micro">Track I</span>
-              <h2 className="track-title">Institutional Capital</h2>
-              <p className="track-body">
+            <div className="track-pane">
+              <h2 className="section-heading">Institutional capital</h2>
+              <p className="body-copy">
                 Concentrated positions in durable operating companies, founder-owned
-                private equity platforms, specialist venture managers, and high-conviction
-                technology companies solving mission-critical problems.
+                private equity platforms, specialist venture managers, and technology
+                teams solving mission-critical problems.
               </p>
-              <div className="track-pills">
-                <span className="track-pill">Private Equity</span>
-                <span className="track-pill">Venture Capital</span>
-                <span className="track-pill">Tech</span>
-              </div>
+              <p className="track-sectors">Private Equity, Venture Capital, Tech</p>
             </div>
 
-            <div className="track-card track-card-dark">
-              <span className="micro-light">Track II</span>
-              <h2 className="track-title">Cultural &amp; Experiential Assets</h2>
-              <p className="track-body">
+            <div className="track-pane track-pane-forest">
+              <h2 className="section-heading">Cultural and experiential assets</h2>
+              <p className="body-copy-light">
                 Direct stewardship across irreplaceable hospitality venues, independent
-                media and IP libraries, global sports franchises, and museum-grade
-                collectibles where scarcity and patronage reinforce long-term value.
+                media and rights libraries, global sports franchises, and museum-grade
+                collectibles where scarcity and provenance reinforce long-term value.
               </p>
-              <div className="track-pills">
-                <span className="track-pill">Media</span>
-                <span className="track-pill">Hospitality</span>
-                <span className="track-pill">Collectibles</span>
-                <span className="track-pill">Sports</span>
-              </div>
+              <p className="track-sectors">Media, Hospitality, Collectibles, Sports</p>
             </div>
           </div>
         </div>
@@ -62,45 +50,46 @@ export function ApproachPage({ onSelectVertical, onNavigate }: ApproachPageProps
 
       <section className="page-section">
         <div className="container">
-          <div className="section-header">
-            <div>
-              <span className="micro">Mandate Breakdown</span>
-              <h2 className="section-title">The Seven Verticals</h2>
-            </div>
+          <div className="portfolio-header-row">
+            <h2 className="section-heading">Mandate across seven verticals</h2>
             <button
               type="button"
-              className="btn-secondary"
+              className="btn-primary"
               onClick={() => onNavigate('contact')}
             >
-              <span>Private Inquiries</span>
+              <span>Write to the office</span>
+              <ArrowRight size={15} aria-hidden="true" />
             </button>
           </div>
 
           <div className="mandate-list">
             {VERTICALS.map((vertical) => (
               <div key={vertical.id} className="mandate-row">
-                <span className="micro">{vertical.index}</span>
                 <div>
-                  <h3 className="mandate-name">{vertical.id}</h3>
-                  <span className="mandate-group">{vertical.pillarGroup}</span>
+                  <h3 className="section-heading">{vertical.id}</h3>
+                  <p className="meta-small" style={{ marginTop: 6 }}>
+                    {vertical.pillarGroup}
+                  </p>
                 </div>
                 <div>
-                  <p className="mandate-copy">{vertical.mandateThesis}</p>
-                  <span className="mandate-struct">{vertical.typicalStructures}</span>
+                  <p className="body-copy">{vertical.mandateThesis}</p>
+                  <p className="meta-accent" style={{ marginTop: 10 }}>
+                    {vertical.typicalStructures}
+                  </p>
                 </div>
                 <button
                   type="button"
-                  className="btn-link"
+                  className="inline-action"
                   onClick={() => onSelectVertical(vertical.id)}
                 >
-                  <span>Holdings</span>
-                  <ArrowRight size={13} aria-hidden="true" />
+                  <span>View holdings</span>
+                  <ArrowRight size={15} aria-hidden="true" />
                 </button>
               </div>
             ))}
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }

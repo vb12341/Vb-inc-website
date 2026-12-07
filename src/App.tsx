@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { BRAND } from './config/brand';
 import { HOLDINGS, type Holding, type VerticalId } from './data/portfolio';
@@ -22,6 +22,16 @@ export function App() {
   const [activeVertical, setActiveVertical] = useState<VerticalId | 'All'>('All');
   const [selectedHolding, setSelectedHolding] = useState<Holding | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 40);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const navigate = (nextPage: PageId) => {
     setPage(nextPage);
@@ -34,9 +44,13 @@ export function App() {
     navigate('portfolio');
   };
 
+  const headerTransparent = page === 'home' && !scrolled && !mobileMenuOpen;
+
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
-      <header className="site-header">
+      <header
+        className={`site-header ${headerTransparent ? 'is-transparent' : 'is-solid'}`}
+      >
         <div className="container">
           <div className="header-inner">
             <button
@@ -45,13 +59,7 @@ export function App() {
               onClick={() => navigate('home')}
               aria-label={`${BRAND.name} home`}
             >
-              <span className="monogram-box" aria-hidden="true">
-                {BRAND.monogram}
-              </span>
-              <span className="brand-text">
-                <span className="brand-name">{BRAND.name}</span>
-                <span className="brand-sub">{BRAND.descriptor}</span>
-              </span>
+              <span className="brand-wordmark">{BRAND.name}</span>
             </button>
 
             <nav className="nav-desktop" aria-label="Primary navigation">
@@ -71,7 +79,7 @@ export function App() {
             <button
               type="button"
               className="mobile-menu-btn"
-              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={mobileMenuOpen}
               onClick={() => setMobileMenuOpen((open) => !open)}
             >
@@ -123,47 +131,25 @@ export function App() {
 
       <footer className="site-footer">
         <div className="container">
-          <div className="footer-top">
-            <div>
-              <div className="footer-brand">
-                <span className="footer-monogram" aria-hidden="true">
-                  {BRAND.monogram}
-                </span>
-                <span
-                  className="serif"
-                  style={{ fontSize: 19, letterSpacing: '0.14em', textTransform: 'uppercase' }}
+          <div className="footer-row">
+            <span className="brand-wordmark">{BRAND.name}</span>
+            <nav className="footer-nav" aria-label="Footer navigation">
+              {NAV_ITEMS.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  className="footer-link"
+                  onClick={() => navigate(item.id)}
                 >
-                  {BRAND.name}
-                </span>
-              </div>
-              <p className="footer-desc">{BRAND.inquiriesNotice}</p>
-            </div>
-
-            <div>
-              <span className="micro-light">Navigation</span>
-              <div className="footer-nav">
-                {NAV_ITEMS.map((item) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    className="footer-link"
-                    onClick={() => navigate(item.id)}
-                  >
-                    {item.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <span className="micro-light">Correspondence</span>
-              <span className="footer-contact-val">{BRAND.email}</span>
-              <span className="footer-cities">{BRAND.citiesDisplay}</span>
-            </div>
+                  {item.label}
+                </button>
+              ))}
+            </nav>
           </div>
 
-          <div className="footer-bottom">
-            <span>{BRAND.name}</span>
+          <div className="footer-meta-row">
+            <span>{BRAND.citiesDisplay}</span>
+            <span>{BRAND.email}</span>
             <span>{BRAND.copyright}</span>
           </div>
         </div>

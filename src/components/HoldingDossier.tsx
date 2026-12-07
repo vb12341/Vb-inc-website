@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { ArrowLeft, ArrowRight, X } from 'lucide-react';
 import type { Holding } from '../data/portfolio';
-import { ArchitecturalPlate } from './ArchitecturalPlate';
+import { EditorialPlate } from './EditorialPlate';
 
 interface HoldingDossierProps {
   holding: Holding | null;
@@ -27,7 +27,7 @@ export function HoldingDossier({
 
   if (!holding) return null;
 
-  const currentIdx = allHoldings.findIndex((h) => h.id === holding.id);
+  const currentIdx = allHoldings.findIndex((item) => item.id === holding.id);
   const prevHolding =
     allHoldings.length > 1
       ? allHoldings[(currentIdx - 1 + allHoldings.length) % allHoldings.length]
@@ -43,59 +43,60 @@ export function HoldingDossier({
       role="dialog"
       aria-modal="true"
       aria-labelledby="dossier-heading"
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose();
       }}
     >
       <aside className="drawer-panel">
         <div className="drawer-header">
-          <span className="micro">{holding.vertical} · Dossier</span>
+          <span className="meta-small">{holding.vertical}</span>
           <button type="button" className="drawer-close-btn" onClick={onClose}>
             <span>Close</span>
-            <X size={14} aria-hidden="true" />
+            <X size={16} aria-hidden="true" />
           </button>
         </div>
 
-        <div className="drawer-plate">
-          <ArchitecturalPlate variant={holding.plate} />
+        <div className="drawer-plate-wrap">
+          <EditorialPlate variant={holding.plate} tone="stone" />
         </div>
 
         <div className="drawer-body">
           <div>
-            <span className="micro">{holding.structure}</span>
-            <h2 id="dossier-heading" className="drawer-title">
+            <h2 id="dossier-heading" className="section-heading">
               {holding.name}
             </h2>
+            <p className="meta-small" style={{ marginTop: 8 }}>
+              {holding.structure}, {holding.region}
+            </p>
           </div>
 
-          <p className="drawer-thesis">{holding.thesis}</p>
+          <p className="body-copy">{holding.thesis}</p>
 
-          <div className="drawer-meta-grid">
+          <dl className="drawer-meta-grid">
             <div className="drawer-meta-cell">
-              <span className="micro">Vertical</span>
-              <span className="drawer-meta-val">{holding.vertical}</span>
+              <dt className="meta-small">Vertical</dt>
+              <dd className="drawer-meta-val">{holding.vertical}</dd>
             </div>
             <div className="drawer-meta-cell">
-              <span className="micro">Structure</span>
-              <span className="drawer-meta-val">{holding.structure}</span>
+              <dt className="meta-small">Structure</dt>
+              <dd className="drawer-meta-val">{holding.structure}</dd>
             </div>
             <div className="drawer-meta-cell">
-              <span className="micro">Geography</span>
-              <span className="drawer-meta-val">{holding.region}</span>
+              <dt className="meta-small">Status</dt>
+              <dd className="drawer-meta-val">{holding.status}</dd>
             </div>
             <div className="drawer-meta-cell">
-              <span className="micro">Horizon</span>
-              <span className="drawer-meta-val">{holding.horizon}</span>
+              <dt className="meta-small">Horizon</dt>
+              <dd className="drawer-meta-val">{holding.horizon}</dd>
             </div>
-          </div>
+          </dl>
 
           <div>
-            <span className="micro">Stewardship Notes</span>
-            <ul className="drawer-highlights" style={{ marginTop: 12 }}>
-              {holding.highlights.map((note, idx) => (
-                <li key={note}>
-                  <span className="drawer-bullet">0{idx + 1}</span>
-                  <span>{note}</span>
+            <h3 className="subhead">Stewardship notes</h3>
+            <ul className="drawer-highlights">
+              {holding.highlights.map((note) => (
+                <li key={note} className="body-copy">
+                  {note}
                 </li>
               ))}
             </ul>
@@ -106,10 +107,10 @@ export function HoldingDossier({
           {prevHolding ? (
             <button
               type="button"
-              className="btn-link"
+              className="inline-action"
               onClick={() => onSelectHolding(prevHolding)}
             >
-              <ArrowLeft size={13} aria-hidden="true" />
+              <ArrowLeft size={15} aria-hidden="true" />
               <span>{prevHolding.name}</span>
             </button>
           ) : (
@@ -119,11 +120,11 @@ export function HoldingDossier({
           {nextHolding && (
             <button
               type="button"
-              className="btn-link"
+              className="inline-action"
               onClick={() => onSelectHolding(nextHolding)}
             >
               <span>{nextHolding.name}</span>
-              <ArrowRight size={13} aria-hidden="true" />
+              <ArrowRight size={15} aria-hidden="true" />
             </button>
           )}
         </div>

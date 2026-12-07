@@ -1,7 +1,14 @@
+import { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { BRAND } from '../config/brand';
-import { HOLDINGS, VERTICALS, type Holding, type VerticalId } from '../data/portfolio';
-import { ArchitecturalPlate, HeroCrest } from '../components/ArchitecturalPlate';
+import {
+  HOLDINGS,
+  VERTICALS,
+  type Holding,
+  type VerticalId,
+} from '../data/portfolio';
+import { HeroCanvas } from '../components/HeroCanvas';
+import { EditorialPlate } from '../components/EditorialPlate';
 
 interface HomePageProps {
   onNavigate: (page: 'home' | 'approach' | 'portfolio' | 'contact') => void;
@@ -14,56 +21,61 @@ export function HomePage({
   onSelectVertical,
   onSelectHolding,
 }: HomePageProps) {
+  const [focusedVerticalId, setFocusedVerticalId] = useState<VerticalId>('Hospitality');
+  const activeVertical =
+    VERTICALS.find((item) => item.id === focusedVerticalId) ?? VERTICALS[0];
+
   const featured = HOLDINGS.filter((item) => item.featured);
+  const leadHolding = featured[0];
+  const companionHoldings = featured.slice(1, 3);
 
   return (
     <>
-      <section className="hero-section">
+      <section className="hero-stage">
+        <HeroCanvas />
         <div className="container">
-          <div className="hero-grid">
-            <div>
-              <div className="hero-meta-row">
-                <span className="micro">{BRAND.descriptor}</span>
-                <span className="meta-rule" aria-hidden="true" />
-                <span className="micro">{BRAND.citiesDisplay}</span>
-              </div>
-              <h1 className="hero-headline">{BRAND.heroHeadline}</h1>
-              <p className="hero-subcopy">{BRAND.heroSubcopy}</p>
-              <div className="hero-actions">
-                <button
-                  type="button"
-                  className="btn-primary"
-                  onClick={() => onNavigate('portfolio')}
-                >
-                  <span>Explore Portfolio</span>
-                  <ArrowRight size={14} aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  className="btn-secondary"
-                  onClick={() => onNavigate('approach')}
-                >
-                  <span>Our Approach</span>
-                </button>
-              </div>
-            </div>
+          <div className="hero-content">
+            <h1 className="hero-headline">{BRAND.heroHeadline}</h1>
+            <p className="hero-subcopy">{BRAND.heroSubcopy}</p>
+            <button
+              type="button"
+              className="btn-brass"
+              onClick={() => onNavigate('portfolio')}
+            >
+              <span>Explore portfolio</span>
+              <ArrowRight size={16} aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+      </section>
 
-            <div className="hero-emblem-frame">
-              <div className="hero-emblem-inner" style={{ color: 'var(--accent)' }}>
-                <HeroCrest monogram={BRAND.monogram} />
-                <div className="hero-emblem-caption">
-                  <span className="hero-emblem-title">{BRAND.name}</span>
-                  <span className="hero-emblem-sub">Permanent Private Capital</span>
+      <section className="page-section">
+        <div className="container">
+          <div className="editorial-split">
+            <h2 className="section-heading">{BRAND.ethosHeading}</h2>
+            <div>
+              <p className="body-copy">{BRAND.ethosSummary}</p>
+              <div className="conviction-list">
+                <div className="conviction-item">
+                  <h3 className="subhead">Permanent horizon</h3>
+                  <p className="body-copy">
+                    Free from fixed fund maturities, we support operators and assets built
+                    to compound quietly over decades.
+                  </p>
                 </div>
-                <div className="hero-emblem-stats">
-                  <div>
-                    <span className="emblem-stat-val">07</span>
-                    <span className="emblem-stat-label">Core Verticals</span>
-                  </div>
-                  <div>
-                    <span className="emblem-stat-val">Direct &amp; LP</span>
-                    <span className="emblem-stat-label">Flexible Mandate</span>
-                  </div>
+                <div className="conviction-item">
+                  <h3 className="subhead">Flexible alignment</h3>
+                  <p className="body-copy">
+                    Whether leading control buyouts, anchoring specialist managers, or
+                    stewarding physical collections, structure follows conviction.
+                  </p>
+                </div>
+                <div className="conviction-item">
+                  <h3 className="subhead">Cultural durability</h3>
+                  <p className="body-copy">
+                    Craft, scarcity, and audience loyalty create lasting economic moats
+                    across hospitality, media, sports, and fine art.
+                  </p>
                 </div>
               </div>
             </div>
@@ -71,52 +83,51 @@ export function HomePage({
         </div>
       </section>
 
-      <section className="forest-band">
+      <section className="page-section-stone">
         <div className="container">
-          <div className="forest-grid">
-            <div>
-              <span className="micro-light">01 / Ethos</span>
-              <h2 className="forest-quote">{BRAND.ethosQuote}</h2>
-              <p className="forest-lead-note">
-                We invest without artificial exit calendars — pairing institutional rigor
-                across private equity, venture, and technology with deep personal
-                stewardship across media, hospitality, sports, and collectibles.
-              </p>
+          <h2 className="section-heading">Seven disciplines of investment</h2>
+          <div className="verticals-stage">
+            <div
+              className="vertical-index-list"
+              role="tablist"
+              aria-label="Investment verticals"
+            >
+              {VERTICALS.map((vertical) => {
+                const selected = vertical.id === activeVertical.id;
+                return (
+                  <button
+                    key={vertical.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={selected}
+                    className="vertical-tab"
+                    onMouseEnter={() => setFocusedVerticalId(vertical.id)}
+                    onFocus={() => setFocusedVerticalId(vertical.id)}
+                    onClick={() => setFocusedVerticalId(vertical.id)}
+                  >
+                    <span className="vertical-tab-name">{vertical.id}</span>
+                    <span className="meta-small">{vertical.pillarGroup}</span>
+                  </button>
+                );
+              })}
             </div>
 
-            <div className="principles-list">
-              <div className="principle-row">
-                <div className="principle-heading">
-                  <span className="principle-num">I.</span>
-                  <h3 className="principle-title">Permanent Horizon</h3>
+            <div className="vertical-preview-panel" role="tabpanel">
+              <EditorialPlate variant={activeVertical.plate} tone="forest" />
+              <div className="vertical-preview-body">
+                <h3 className="section-heading">{activeVertical.headline}</h3>
+                <p className="body-copy">{activeVertical.mandateThesis}</p>
+                <p className="meta-accent">{activeVertical.typicalStructures}</p>
+                <div>
+                  <button
+                    type="button"
+                    className="inline-action"
+                    onClick={() => onSelectVertical(activeVertical.id)}
+                  >
+                    <span>View {activeVertical.id} holdings</span>
+                    <ArrowRight size={15} aria-hidden="true" />
+                  </button>
                 </div>
-                <p className="principle-copy">
-                  Unconstrained by short-term fund cycles, we partner with builders and
-                  steward assets designed to compound quietly over decades.
-                </p>
-              </div>
-
-              <div className="principle-row">
-                <div className="principle-heading">
-                  <span className="principle-num">II.</span>
-                  <h3 className="principle-title">Flexible Capital Alignment</h3>
-                </div>
-                <p className="principle-copy">
-                  Whether leading control buyouts, anchoring specialist managers, or
-                  acquiring singular real and collectible assets, structure follows
-                  conviction.
-                </p>
-              </div>
-
-              <div className="principle-row">
-                <div className="principle-heading">
-                  <span className="principle-num">III.</span>
-                  <h3 className="principle-title">Enduring Cultural Moats</h3>
-                </div>
-                <p className="principle-copy">
-                  Taste, scarcity, and audience devotion create irreplaceable economic
-                  advantages across hospitality, media, sports, and fine collections.
-                </p>
               </div>
             </div>
           </div>
@@ -125,111 +136,80 @@ export function HomePage({
 
       <section className="page-section">
         <div className="container">
-          <div className="section-header">
-            <div>
-              <span className="micro">02 / Seven Verticals</span>
-              <h2 className="section-title">Areas of Conviction</h2>
-              <p className="section-subtitle">
-                Select any discipline to explore its holdings inside our portfolio ledger.
-              </p>
-            </div>
-            <button
-              type="button"
-              className="btn-link"
-              onClick={() => onNavigate('approach')}
-            >
-              <span>Read full mandate</span>
-              <ArrowRight size={13} aria-hidden="true" />
-            </button>
-          </div>
+          <h2 className="section-heading">Representative holdings</h2>
 
-          <div className="pillars-board">
-            {VERTICALS.map((vertical) => (
-              <button
-                key={vertical.id}
-                type="button"
-                className="pillar-tile"
-                onClick={() => onSelectVertical(vertical.id)}
+          {leadHolding && (
+            <div className="spotlight-lead">
+              <div
+                className="spotlight-lead-plate"
+                onClick={() => onSelectHolding(leadHolding)}
               >
-                <div className="pillar-tile-top">
-                  <span className="pillar-index">{vertical.index}</span>
-                  <ArrowRight size={15} className="pillar-arrow" aria-hidden="true" />
-                </div>
-                <span className="pillar-name">{vertical.id}</span>
-                <span className="pillar-desc">{vertical.shortDesc}</span>
-              </button>
-            ))}
-
-            <button
-              type="button"
-              className="pillar-tile pillar-cta-tile"
-              onClick={() => onNavigate('portfolio')}
-            >
-              <div className="pillar-tile-top">
-                <span className="pillar-index">INDEX</span>
-                <ArrowRight size={15} className="pillar-arrow" aria-hidden="true" />
+                <EditorialPlate variant={leadHolding.plate} tone="stone" />
               </div>
-              <div>
-                <span className="pillar-name" style={{ display: 'block', marginBottom: 8 }}>
-                  Complete Portfolio
-                </span>
-                <span className="pillar-desc">
-                  Inspect all holdings in editorial grid or private ledger view.
-                </span>
+              <div className="spotlight-lead-body">
+                <h3 className="section-heading">{leadHolding.name}</h3>
+                <p className="meta-accent">
+                  {leadHolding.vertical}, {leadHolding.structure}
+                </p>
+                <p className="body-copy">{leadHolding.summary}</p>
+                <p className="meta-small">{leadHolding.region}</p>
+                <button
+                  type="button"
+                  className="inline-action"
+                  onClick={() => onSelectHolding(leadHolding)}
+                >
+                  <span>Inspect holding dossier</span>
+                  <ArrowRight size={15} aria-hidden="true" />
+                </button>
               </div>
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <section className="page-section">
-        <div className="container">
-          <div className="section-header">
-            <div>
-              <span className="micro">03 / Selected Holdings</span>
-              <h2 className="section-title">Representative Stewardship</h2>
-              <p className="section-subtitle">
-                Illustrative flagship positions spanning hospitality, media, and
-                technology. Click any holding to open its full dossier.
-              </p>
             </div>
-            <button
-              type="button"
-              className="btn-link"
-              onClick={() => onNavigate('portfolio')}
-            >
-              <span>View all holdings</span>
-              <ArrowRight size={13} aria-hidden="true" />
-            </button>
-          </div>
+          )}
 
-          <div className="featured-grid">
-            {featured.map((holding) => (
-              <article key={holding.id} className="holding-card">
-                <div className="plate-stage">
-                  <ArchitecturalPlate variant={holding.plate} />
+          <div className="spotlight-pair">
+            {companionHoldings.map((holding) => (
+              <article key={holding.id} className="spotlight-item">
+                <div
+                  className="spotlight-item-plate"
+                  onClick={() => onSelectHolding(holding)}
+                >
+                  <EditorialPlate variant={holding.plate} tone="stone" />
                 </div>
-                <div className="holding-card-body">
-                  <div className="holding-meta-line">
-                    <span className="micro">{holding.vertical}</span>
-                    <span className="holding-tag">{holding.structure}</span>
-                  </div>
-                  <h3 className="holding-title">{holding.name}</h3>
-                  <p className="holding-summary">{holding.summary}</p>
-                  <div className="holding-card-foot">
-                    <span className="holding-region">{holding.region}</span>
-                    <button
-                      type="button"
-                      className="btn-link"
-                      onClick={() => onSelectHolding(holding)}
-                    >
-                      <span>Dossier</span>
-                      <ArrowRight size={12} aria-hidden="true" />
-                    </button>
-                  </div>
-                </div>
+                <h3 className="section-heading">{holding.name}</h3>
+                <p className="meta-accent">
+                  {holding.vertical}, {holding.structure}
+                </p>
+                <p className="body-copy">{holding.summary}</p>
+                <button
+                  type="button"
+                  className="inline-action"
+                  onClick={() => onSelectHolding(holding)}
+                >
+                  <span>Inspect holding dossier</span>
+                  <ArrowRight size={15} aria-hidden="true" />
+                </button>
               </article>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="page-section-forest">
+        <div className="container">
+          <div className="closing-band">
+            <div>
+              <h2 className="section-heading">Private introductions welcomed</h2>
+              <p className="body-copy-light" style={{ marginTop: 18 }}>
+                {BRAND.inquiriesNotice}
+              </p>
+            </div>
+            <button
+              type="button"
+              className="btn-brass"
+              onClick={() => onNavigate('contact')}
+            >
+              <span>Contact the office</span>
+              <ArrowRight size={16} aria-hidden="true" />
+            </button>
           </div>
         </div>
       </section>
